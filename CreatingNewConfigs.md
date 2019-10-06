@@ -8,14 +8,16 @@ The configs are stored in CoreMonoBeh itself and can be viewed by opening the sc
     [System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_FIXEDUPDATE;
 ```
 
-One way of declaring a new LoopUpdateSettings variable would be to declare one in CoreMonoBeh itself. Howver, since CoreMonoBeh is a partial class, a much more preferable way would be to declare them in another script.
+One way of declaring a new LoopUpdateSettings variable would be to declare one in CoreMonoBeh itself and the other one being to declare them in another script, since CoreMonoBeh is a partial class. However, the first option is a much more prefereable one, you'll see why now.
 
-Here's an example of declaring a new LoopUpdateSettings variable in another script via the partial class
-```C#
-public partial class CoreMonoBeh : MonoBehaviour
-{
-    [System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_MYNEWSETTINGS;
-}
+As you know, LoopUpdateSettings struct contains a special value, called ```autoManageEnableDisableEvents```, which automatically enables and disables behaviours from being executed upon OnEnable and OnDisable events. This behaviour is performed in CoreMonoBeh under previously mentioned methods. All you need to do is to call a method on your custom LoopUpdateSettings struct definition, like this
+
+```
+//In OnEnable
+UM_SETTINGS_MYCUSTOMSETTINGS.PerformEnableDisableRoutine(true);
+
+//In OnDisable
+UM_SETTINGS_MYCUSTOMSETTINGS.PerformEnableDisableRoutine(false);
 ```
 
 If all goes well, the CoreMonoBeh class will now have a new config that you can use just like the default ones.
