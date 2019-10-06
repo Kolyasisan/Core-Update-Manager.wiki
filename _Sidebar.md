@@ -1,2 +1,2 @@
 ### [Overview](Overview)
-### [Quick Start Guide](Quick-Start Guide)
+### [QuickStartGuide](Quick-Start Guide)
