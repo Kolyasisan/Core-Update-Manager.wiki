@@ -1,0 +1,5 @@
+CoreUpdateManager is fairly fast: it generates no garbage during normal use, works with arrays and sorts them only when necessary. It is generally faster than using managed code in any situation. However, there are 2 things that you need to be aware of.
+
+First is that the size of the array is limited. By default arrays are initialized with a value of 512, so when the queue overflows a new array is generated with double the size, which will lead to the first array to be garbage collected, which in turn produces a spike.
+
+Second is that the update manager uses try/catch blocks by default in order to catch exceptions and function like marshalled methods. While the try block exhibits very little performance overhead, you can disable it by commenting out ```#define UPDATEMANAGER_USETRYCATCH``` in the loops. This, however, will lead to a lot of problems if your code will encounter unmanaged exceptions, which most often leads to a softlock of the game (not technically one, but you get the point).
