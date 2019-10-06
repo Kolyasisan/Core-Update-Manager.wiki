@@ -4,4 +4,4 @@ First is that the size of the array is limited. By default arrays are initialize
 
 Second is that the update manager uses try/catch blocks by default in order to catch exceptions and function like marshalled methods. While the try block exhibits very little performance overhead, you can disable it by commenting out ```#define UPDATEMANAGER_USETRYCATCH``` in the loops. This, however, will lead to a lot of problems if your code will encounter unmanaged exceptions, which most often leads to a softlock of the game (not technically one, but you get the point).
 
-Third is that the system uses a bit of virtual methods in order to drastically simplify the architecture and enable modularity. While invoking virtual functions is known to be a process far more intensive than invoking regular functions, the overall cost is still very pathetic.
+Third is that the system uses a bit of virtual methods in order to drastically simplify the architecture and enable modularity. While invoking virtual functions is known to be a process far more intensive than invoking regular functions, the overall cost is still miserable, so you should ignore them.
