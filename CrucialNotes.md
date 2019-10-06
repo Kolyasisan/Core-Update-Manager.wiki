@@ -1,3 +1,5 @@
+* Core Update Manager is **runtime only**, meaning that all your loops will not execute in editor while not in play mode. You are still able to use usual Update and all of the Awake/Start/etc methods if you use [ExecuteInEditMode] or [ExecuteAlways].
+
 * The project has a script called ```Il2CppSetOptionAttribute``` that contains an attribute for the IL2CPP compiler. The UpdateManager uses those attributes to gain quite a bit of performance by disabling some checks. If you already have this script in your project - you can safely delete the one that is shipped with the Update Manager. Alternatively, if you do not trust the update manager (which is nice of you, really), then you can remove the attributes from all of the scripts in this project.
 
 * This project does not use Packages feature because in order for modifications to work properly (particularly with CoreMonoBeh and custom LoopUpdateSettings) the update manager must belong to the main assembly. Packages force the scripts to compile in a unique way, which breaks a lot of useful stuff. However, if this issue will be addressed or there will be a workaround, I will most surely make this project a package.
