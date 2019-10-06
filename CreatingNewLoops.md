@@ -28,8 +28,7 @@ public class MyNiceUpdateLoop : BehaviourLoopInstance
 
         if (HasEntries)
         {
-            int cnt = UpperBound;
-            for (int i = LowerBound + 1; i < cnt; i++)
+            for (int i = LowerBound + 1; i < UpperBound; i++)
             {
                 if (queue[i].UM_SETTINGS_UPDATE.eligibleForUpdate)
                 {
