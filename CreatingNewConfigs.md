@@ -3,9 +3,9 @@ Creating new configs for your CoreMonoBeh is fairly simple.
 The configs are stored in CoreMonoBeh itself and can be viewed by opening the script.
 
 ```C#
-    [System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_UPDATE;
-    [System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_GAMEPLAYUPDATE;
-    [System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_FIXEDUPDATE;
+[System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_UPDATE;
+[System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_GAMEPLAYUPDATE;
+[System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_FIXEDUPDATE;
 ```
 
 One way of declaring a new LoopUpdateSettings variable would be to declare one in CoreMonoBeh itself and the other one being to declare them in another script, since CoreMonoBeh is a partial class. However, the first option is a much more prefereable one, you'll see why now.
