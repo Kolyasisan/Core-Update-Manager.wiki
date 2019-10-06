@@ -3,6 +3,7 @@ Creating new loops is fairly easy, to the point that you can open up, for exampl
 In any case, that's how a simple update loop may look like
 ```C#
 //All loops need to inherit from BehaviourLoopInstance.
+//Nearly everything is done behind the scenes in the base class.
 public class MyNiceUpdateLoop : BehaviourLoopInstance
 {
     //Reference to this loop. Will most certainly be handy!
@@ -34,7 +35,7 @@ public class MyNiceUpdateLoop : BehaviourLoopInstance
         //It is important and you don't want to forget about it.
         CoreUpdateManager.PerformUpdateManagerRoutine();
 
-        //Actual filtering and polling of CoreMonoBehs
+        //Actual filtering and polling of CoreMonoBehs.
         if (HasEntries)
         {
             for (int i = LowerBound + 1; i < UpperBound; i++)
