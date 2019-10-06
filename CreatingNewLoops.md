@@ -1,1 +1,48 @@
-Creating new loops is fairly easy.
+Creating new loops is fairly easy, to the point that you can open up, for example, UpdateLoop.cs copypaste the code and customize it to its liking.
+
+In any case, that's how a simple update loop may look like
+```C#
+public class MyNiceUpdateLoop : BehaviourLoopInstance
+{
+    public static MyNiceUpdateLoop instance { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Init()
+    {
+        instance = (MyNiceUpdateLoop)CoreUpdateManager.RegisterBehaviourQueue<MyNiceUpdateLoop>("MyNiceUpdateLoop");
+    }
+
+    public override LoopUpdateSettings GetLoopSettings(CoreMonoBeh beh)
+    {
+        return beh.UM_SETTINGS_UPDATE;
+    }
+
+    public override void WriteLoopSettings(CoreMonoBeh beh, LoopUpdateSettings set)
+    {
+        beh.UM_SETTINGS_UPDATE = set;
+    }
+
+    public override void Perform()
+    {
+        CoreUpdateManager.PerformUpdateManagerRoutine();
+
+        if (HasEntries)
+        {
+            int cnt = UpperBound;
+            for (int i = LowerBound + 1; i < cnt; i++)
+            {
+                if (queue[i].UM_SETTINGS_UPDATE.eligibleForUpdate)
+                {
+                    queue[i].CoreUpdate();
+                }
+            }
+        }
+    }
+}
+```
+
+Let's dissect it.
+-The init method is used for initializing your loop and registering it into the UpdateManager. RegisterBehaviourQueue<T>() method already takes care of initializing everything else. It also returns an object, which can be boxed to the type that you submitted, giving you a reference to the newly created loop object.
+-GetLoopSettings() is used for getting correct LoopUpdateSettings structs from a CoreMonoBeh, e.g. the ones that are used by this particular loop.
+-WriteLoopSettings is the same thing as above, but for writing.
+-Perform is the main part of the loop. Perform is used to schedule some routine for the CoreUpdateManager via PerformUpdateManagerRoutine() and polling your CoreMonoBehs for custom functions. This is where you can do all sorts of wacky and useful stuff and customize your loops to your liking. However, Perform() is not called by anyone and is merely an injection point. You need to call Perform() yourself from somewhere else (or directly from the same script, since BehaviourLoopInstance is also a regular MonoBehaviour).
