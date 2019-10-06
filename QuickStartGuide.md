@@ -44,8 +44,13 @@ public class MyNiceBehaviour : CoreMonoBeh
     
     public override void CoreUpdate()
     {
-        //This method will now be executed.
+        //This method WILL be executed because the settings for it WERE initialized in the CoreInitSetup()
+    }
+
+    public override void CoreFixedUpdate()
+    {
+        //This method WILL NOT be executed, because the settings for it WERE NOT initialized
     }
 }
 ```
-We make ```MyNiceBehaviour``` receive custom update calls. Cool huh?
+We make ```MyNiceBehaviour``` receive custom update calls for its CoreUpdate method. Cool huh?
