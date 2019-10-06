@@ -2,6 +2,7 @@ Creating new loops is fairly easy, to the point that you can open up, for exampl
 
 In any case, that's how a simple update loop may look like
 ```C#
+//All loops need to inherit from BehaviourLoopInstance.
 public class MyNiceUpdateLoop : BehaviourLoopInstance
 {
     //Reference to this loop. Will most certainly be handy!
