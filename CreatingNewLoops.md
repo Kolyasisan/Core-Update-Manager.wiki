@@ -55,3 +55,5 @@ Let's dissect it.
 * GetLoopSettings() is used for getting correct LoopUpdateSettings structs from a CoreMonoBeh, e.g. the ones that are used by this particular loop.
 * WriteLoopSettings is the same thing as above, but for writing.
 * Perform is the main part of the loop. Perform is used to schedule some routine for the CoreUpdateManager via PerformUpdateManagerRoutine() and polling your CoreMonoBehs for custom functions. This is where you can do all sorts of wacky and useful stuff and customize your loops to your liking. However, Perform() is not called by anyone and is merely an injection point. You need to call Perform() yourself from somewhere else (or directly from the same script, since BehaviourLoopInstance is also a regular MonoBehaviour). Be sure to use the inherited LowerBound and UpperBound values to poll your CoreMonoBehs. Better yet, just copypaste this code and use it as a baseline.
+
+A reminder: this is a very simple loop that uses the default CoreUpdate() method for polling and the settings tied to it. It is expected that you will generally create your own custom methods and settings specifically designed for your loops.
