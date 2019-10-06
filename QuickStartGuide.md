@@ -49,24 +49,3 @@ public class MyNiceBehaviour : CoreMonoBeh
 }
 ```
 We make ```MyNiceBehaviour``` receive custom update calls. Cool huh?
-
-# How to extend?
-CoreUpdateManager creates and manages queues. The base class is UpdateQueue, which stores and manages CoreMonoBehs. It's not enough by itself, because each queue needs to know what settings to pull and use. This is handled by the QueueOverrides, which serve to just retrieve and write the ```LoopUpdateSettings``` structs. See the source to understand it, it's not complex at all and is easily extendable. Also, you'll need a function called Perform(), which will call the update methods on the behaviours in the queue. Perform itself will need to be called from the Update Manager itself.
-
-So, to recap, in order to add a new loop type, you will need:  
--Create the dedicated UM_SETTINGS value in CoreMonoBeh to store the config (unless you wanna use the other loop's config)  
--Create an override for BehaviourQueue that gets and sets the configs for behaviours  
--Plug in the Perform method for your queue as a hiding method, e.g. ```new public void Perform()```. This is done to avoid the cost of an override method, though it is pathetically small.  
--Plug into the CoreUpdateManager and call necessary methods  
-
-# Performance considerations
-CoreUpdateManager is fairly fast: it generates no garbage during normal use, works with arrays and sorts them only when necessary. It is generally faster than using managed code in any situation. However, there are 2 things that you need to be aware of.
-
-First is that the size of the array is limited. By default arrays are initialized with a value of 512, so when the queue overflows a new array is generated with double the size, which will lead to the first array to be garbage collected, which produces a spike.
-
-Second is that the update manager uses try/catch blocks in order to catch exceptions and function like marshalled methods. While the try block exhibits very little performance overhead, you can disable it by commenting out ```#define UPDATEMANAGER_USETRYCATCH``` in the queues. This, however, will lead to a lot of problems if your code will encounter unmanaged exceptions, which most often leads to a softlock of the game (not technically one, but you get the point).
-
-# Some crucial notes
-The project has a script called ```Il2CppSetOptionAttribute``` that contains an attribute for the IL2CPP compiler. The UpdateManager uses those attributes to gain quite a bit of performance by disabling some checks. If you already have this script in your project - you can safely delete the one that is shipped with the Update Manager. Alternatively, if you do not trust the update manager (which is nice of you, really), then you can remove the attributes from all of the scripts in this project.
-
-Finally, keep a close eye on Unity's ECS implementation, as this is clearly the future of the engine. While it's great and dandy, it's not quite possible to do everything using Unity's ECS, so this project is still useful for regular MonoBehaviour logic.
