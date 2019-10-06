@@ -14,7 +14,7 @@ Here's an example of declaring a new LoopUpdateSettings variable in another scri
 ```C#
 public partial class CoreMonoBeh : MonoBehaviour
 {
-    [System.NonSerialized] public LoopUpdateSettings set;
+    [System.NonSerialized] public LoopUpdateSettings UM_SETTINGS_MYNEWSETTINGS;
 }
 ```
 
