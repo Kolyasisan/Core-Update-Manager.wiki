@@ -1,0 +1,1 @@
+Creating new configs for your CoreMonoBeh is fairly simple.
