@@ -4,24 +4,29 @@ In any case, that's how a simple update loop may look like
 ```C#
 public class MyNiceUpdateLoop : BehaviourLoopInstance
 {
+    //Reference to this loop. Will most certainly be handy!
     public static MyNiceUpdateLoop instance { get; private set; }
-
+ 
+    //Creation of the loop at the very start of the game.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Init()
     {
         instance = (MyNiceUpdateLoop)CoreUpdateManager.RegisterBehaviourQueue<MyNiceUpdateLoop>("MyNiceUpdateLoop");
     }
-
+ 
+    //Getting the relative loop settings from CoreMonoBeh.
     public override LoopUpdateSettings GetLoopSettings(CoreMonoBeh beh)
     {
         return beh.UM_SETTINGS_UPDATE;
     }
 
+    //Writing the relative loop settings to CoreMonoBeh.
     public override void WriteLoopSettings(CoreMonoBeh beh, LoopUpdateSettings set)
     {
         beh.UM_SETTINGS_UPDATE = set;
     }
 
+    //Polling of all valid and registered CoreMonoBehs.
     public override void Perform()
     {
         CoreUpdateManager.PerformUpdateManagerRoutine();
