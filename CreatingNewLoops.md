@@ -29,8 +29,11 @@ public class MyNiceUpdateLoop : BehaviourLoopInstance
     //Polling of all valid and registered CoreMonoBehs.
     public override void Perform()
     {
+        //This method is used to call some important routine functions in CoreUpdateManager script.
+        //It is important and you don't want to forget about it.
         CoreUpdateManager.PerformUpdateManagerRoutine();
 
+        //Actual filtering and polling of CoreMonoBehs
         if (HasEntries)
         {
             for (int i = LowerBound + 1; i < UpperBound; i++)
