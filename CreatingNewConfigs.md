@@ -12,11 +12,11 @@ One way of declaring a new LoopUpdateSettings variable would be to declare one i
 
 As you know, LoopUpdateSettings struct contains a special value, called ```autoManageEnableDisableEvents```, which automatically enables and disables behaviours from being executed upon OnEnable and OnDisable events. This behaviour is performed in CoreMonoBeh under previously mentioned methods. All you need to do is to call a method on your custom LoopUpdateSettings struct definition, like this
 
-```
-//In OnEnable
+```C#
+//In OnEnable()
 UM_SETTINGS_MYCUSTOMSETTINGS.PerformEnableDisableRoutine(true);
 
-//In OnDisable
+//In OnDisable()
 UM_SETTINGS_MYCUSTOMSETTINGS.PerformEnableDisableRoutine(false);
 ```
 
