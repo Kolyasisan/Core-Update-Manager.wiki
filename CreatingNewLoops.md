@@ -41,7 +41,7 @@ public class MyNiceUpdateLoop : BehaviourLoopInstance
 ```
 
 Let's dissect it.
-*The init method is used for initializing your loop and registering it into the UpdateManager. RegisterBehaviourQueue<T>() method already takes care of initializing everything else. It also returns an object, which can be boxed to the type that you submitted, giving you a reference to the newly created loop object.
-*GetLoopSettings() is used for getting correct LoopUpdateSettings structs from a CoreMonoBeh, e.g. the ones that are used by this particular loop.
-*WriteLoopSettings is the same thing as above, but for writing.
-*Perform is the main part of the loop. Perform is used to schedule some routine for the CoreUpdateManager via PerformUpdateManagerRoutine() and polling your CoreMonoBehs for custom functions. This is where you can do all sorts of wacky and useful stuff and customize your loops to your liking. However, Perform() is not called by anyone and is merely an injection point. You need to call Perform() yourself from somewhere else (or directly from the same script, since BehaviourLoopInstance is also a regular MonoBehaviour). Be sure to use the inherited LowerBound and UpperBound to poll your CoreMonoBehs.
+* The init method is used for initializing your loop and registering it into the UpdateManager. RegisterBehaviourQueue<T>() method already takes care of initializing everything else. It also returns an object, which can be boxed to the type that you submitted, giving you a reference to the newly created loop object.
+* GetLoopSettings() is used for getting correct LoopUpdateSettings structs from a CoreMonoBeh, e.g. the ones that are used by this particular loop.
+* WriteLoopSettings is the same thing as above, but for writing.
+* Perform is the main part of the loop. Perform is used to schedule some routine for the CoreUpdateManager via PerformUpdateManagerRoutine() and polling your CoreMonoBehs for custom functions. This is where you can do all sorts of wacky and useful stuff and customize your loops to your liking. However, Perform() is not called by anyone and is merely an injection point. You need to call Perform() yourself from somewhere else (or directly from the same script, since BehaviourLoopInstance is also a regular MonoBehaviour). Be sure to use the inherited LowerBound and UpperBound to poll your CoreMonoBehs.
