@@ -53,4 +53,4 @@ public class MyNiceBehaviour : CoreMonoBeh
     }
 }
 ```
-We make ```MyNiceBehaviour``` receive custom update calls for its CoreUpdate method. Cool huh?
+We made ```MyNiceBehaviour``` receive custom update calls for its CoreUpdate method. Cool huh?
