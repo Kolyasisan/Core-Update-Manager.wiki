@@ -1,4 +1,4 @@
-Creating new loops is fairly easy, to the point that you can open up, for example, UpdateLoop.cs copypaste the code and customize it to its liking.
+Creating new loops is fairly easy, to the point that you can open up, for example, UpdateLoop.cs, copypaste the code and customize it to your liking.
 
 In any case, that's how a simple update loop may look like
 ```C#
