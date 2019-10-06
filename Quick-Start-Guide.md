@@ -1,3 +1,7 @@
+# Overview of the architecture
+
+Core Update Manager works with custom MonoBehaviours called CoreMonoBeh. Core Update Manager contains several update loops, which hold CoreMonoBehs and call methods on them. CoreMonoBehs contain configs which define which loops are used with it and in which way. That's it.
+
 # How to use?
 
 To make your scripts work with the update manager, you'll need to inherit from CoreMonoBeh instead of MonoBehaviour.  
@@ -14,16 +18,14 @@ This change binds you to a few requirements. most notably not using some of the 
 ```C#
 public class MyNiceBehaviour : CoreMonoBeh
 {
-    public override void OnAwake()
+    public override void CoreAwake()
     {
-        //This is the new Awake method.
+        //This is your new Awake method.
     }
 }
 ```
 
 Update Manager consist of several loops, to which your CoreMonoBehs can subscribe. Internally, CoreMonoBeh contains a struct for each loop type, which defines options for them. That struct is called ```LoopUpdateSettings``` and by default it is initialized in a way that will not make your CoreMonoBeh subscribe to the Update Manager. To have your CoreMonoBeh subscribe to one or more update loops, you need to generate the settings.  
-
-As an example, there are only 2 loops available here, CoreUpdate and CoreGameplayUpdate. Each CoreMonoBeh has a configuration struct defined for them, UM_SETTINGS_UPDATE and UM_SETTINGS_GAMEPLAYUPDATE respectively.
 
 There are several options in the struct:  
 -isInited: generates automatically when you manually initialize the struct, e.g. when you want this CoreMonoBeh to be considered by the update manager regarding a particular loop.  
@@ -42,7 +44,7 @@ public class MyNiceBehaviour : CoreMonoBeh
     
     public override void CoreUpdate()
     {
-        //Your code placed in this method will execute now. Yay!
+        //This method will now be executed.
     }
 }
 ```
