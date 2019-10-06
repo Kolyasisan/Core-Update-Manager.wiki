@@ -1,6 +1,6 @@
 ### [Overview](Home)
 ### [Quick-Start Guide](QuickStartGuide)
 ### [Creating New Loops](CreatingNewLoops)
-### [Creating New Configs](CreatingNewConfigs)
+### [Creating New Configs](Creating New Configs)
 ### [Performance Considerations](PerformanceConsiderations)
 ### [Crucial Notes](CrucialNotes)
