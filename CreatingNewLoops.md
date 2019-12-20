@@ -17,6 +17,7 @@ public class MyNiceUpdateLoop : BehaviourLoopInstance
     }
  
     //Getting the relative loop settings from CoreMonoBeh.
+    //Used in the Update Manager script when assigning CoreMonoBehs to loop instances.
     public override LoopUpdateSettings GetLoopSettings(CoreMonoBeh beh)
     {
         return beh.UM_SETTINGS_UPDATE;
