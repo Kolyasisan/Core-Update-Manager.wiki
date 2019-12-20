@@ -6,7 +6,7 @@ In any case, that's how a simple update loop may look like
 //Nearly everything is done behind the scenes in the base class.
 public class MyNiceUpdateLoop : BehaviourLoopInstance
 {
-    //Reference to this loop. Will most certainly be handy!
+    //Reference to this loop.
     public static MyNiceUpdateLoop instance { get; private set; }
  
     //Creation of the loop at the very start of the game.
@@ -41,6 +41,8 @@ public class MyNiceUpdateLoop : BehaviourLoopInstance
         {
             for (int i = LowerBound + 1; i < UpperBound; i++)
             {
+                //Remember that eligibleForUpdate is controlled by enabling and disabling of a CoreMonoBeh.
+                //You can also disable the auto-management and enable/disable it yourself.
                 if (queue[i].UM_SETTINGS_UPDATE.eligibleForUpdate)
                 {
                     queue[i].CoreUpdate();
