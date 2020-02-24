@@ -56,7 +56,9 @@ Update Manager consist of several loops to which your CoreMonoBehs can subscribe
 
 Your settings must be generated in the CoreInitSetup() method.
 
+```C#
     public override void CoreInitSetup()
     {
         UpdateLoopSettings_CoreUpdate = UpdateLoopSettings_Create(this); //This method also accepts an integer for its priority.
     }
+```
