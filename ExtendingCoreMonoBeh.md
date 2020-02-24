@@ -27,7 +27,6 @@ public class CoreGameplayUpdateLoop : BehaviourLoopInstance<ICoreGameplayUpdatab
 
     public static bool IsInited { get; set; }
 
-
     //Creation of the loop.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     public static void TryInitialize()
