@@ -1,5 +1,5 @@
 ### [Overview](Home)
 ### [Quick-Start Guide With MonoBehaviours](QuickStartGuide)
 ### [Architecture](Architecture)
-### [ExtendingCoreMonoBeh](Extending CoreMonoBeh)
+### [Extending CoreMonoBeh](ExtendingCoreMonoBeh)
 ### [Crucial Notes](CrucialNotes)
