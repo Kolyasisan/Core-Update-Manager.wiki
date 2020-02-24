@@ -12,9 +12,10 @@ Here, for example, is a GameBeh script, which extends CoreMonoBeh and adds a new
 //ICoreGameplayUpdatable is created externally.
 public abstract class GameBeh : CoreMonoBeh, ICoreGameplayUpdatable
 {
-    //The interface provides the settings struct and 
+    //The interface provides the settings struct and a method to override.
     public UpdateLoopSettings UpdateLoopSettings_CoreGameplayUpdate { get; set; }
 
+    //This should be called from within our custom loop.
     public virtual void CoreGameplayUpdate()
     {
 
