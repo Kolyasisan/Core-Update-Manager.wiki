@@ -1,6 +1,2 @@
 ### [Overview](Home)
 ### [Quick-Start Guide With MonoBehaviours](QuickStartGuide)
-### [Creating New Loops](CreatingNewLoops)
-### [Creating New Configs](CreatingNewConfigs)
-### [Performance Considerations](PerformanceConsiderations)
-### [Crucial Notes](CrucialNotes)
