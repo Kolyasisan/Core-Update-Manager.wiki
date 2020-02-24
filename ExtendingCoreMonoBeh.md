@@ -42,17 +42,6 @@ public class CoreGameplayUpdateLoop : BehaviourLoopInstance<ICoreGameplayUpdatab
         GameplayUpdatePoller.CoreGameplayUpdatePoller.Hook();
     }
 
-    //Called when exiting the play mode.
-    //Necessary because of the C# state changes.
-    public override void Reinitialize()
-    {
-        if (IsInited)
-        {
-            IsInited = false;
-            TryInitialize();
-        }
-    }
-
     //Used for sorting and other internal processes.
     public override UpdateLoopSettings GetSettings(ICoreGameplayUpdatable beh)
     {
