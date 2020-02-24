@@ -7,7 +7,91 @@ CoreMonoBeh has RegisterRoutine() and UnregisterRoutine() which manage the subsc
 Likewise, there are also OnEnableRoutine() and OnDisableRoutine() that are designed for you to handle updates of your UpdateLoopSetting structs (like setting the eligibility for update mimicking the MonoBehaviour's enabled property).
 
 # Example
-Here, for example, is a GameBeh script, which extends CoreMonoBeh and adds a new update method.
+Here is an example of implementing a full new loop and an extension of a CoreMonoBeh (without polling though).
+
+An interface
+```C#
+public interface ICoreGameplayUpdatable : IUpdatableBase
+{
+    void CoreGameplayUpdate();
+    UpdateLoopSettings UpdateLoopSettings_CoreGameplayUpdate { get; set; }
+}
+```
+
+A loop
+```C#
+[ExecuteAlways]
+public class CoreGameplayUpdateLoop : BehaviourLoopInstance<ICoreGameplayUpdatable>
+{
+    public static CoreGameplayUpdateLoop Instance { get; private set; }
+
+    public static bool IsInited { get; set; }
+
+
+    //Creation of the loop.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    public static void TryInitialize()
+    {
+        if (IsInited)
+            return;
+
+        IsInited = true;
+        Instance = new CoreGameplayUpdateLoop();
+        Instance.RegisterLoopToUpdateManager();
+
+        GameplayUpdatePoller.CoreGameplayUpdatePoller.Hook();
+    }
+
+    //Called when exiting the play mode.
+    //Necessary because of the C# state changes.
+    public override void Reinitialize()
+    {
+        if (IsInited)
+        {
+            IsInited = false;
+            TryInitialize();
+        }
+    }
+
+    //Used for sorting and other internal processes.
+    public override UpdateLoopSettings GetSettings(ICoreGameplayUpdatable beh)
+    {
+        return beh.UpdateLoopSettings_CoreGameplayUpdate;
+    }
+
+    public override void WriteSettings(UpdateLoopSettings config, ICoreGameplayUpdatable beh)
+    {
+        beh.UpdateLoopSettings_CoreGameplayUpdate = config;
+    }
+
+    //Call this to iterate over all of the entries
+    public override void UpdateLoop()
+    {
+        CoreUpdateManager.PerformManagingRoutineOnLoops();
+
+        if (HasEntries)
+        {
+            for (int i = LowerBound + 1; i < UpperBound; i++)
+            {
+                if (Queue[i].UpdateLoopSettings_CoreGameplayUpdate.EligibleForUpdate)
+                {
+                    try
+                    {
+                        Queue[i].CoreGameplayUpdate();
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogException(e);
+                    }
+                }
+            }
+        }
+
+        CoreUpdateManager.PerformManagingRoutineOnLoops();
+    }
+```
+
+A CoreMonoBeh extension
 ```C#
 //ICoreGameplayUpdatable is created externally.
 public abstract class GameBeh : CoreMonoBeh, ICoreGameplayUpdatable
