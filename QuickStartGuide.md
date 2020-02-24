@@ -1,29 +1,4 @@
-# Overview of the architecture
 
-Core Update Manager works with custom MonoBehaviours called CoreMonoBeh. Core Update Manager contains several update loops, which hold CoreMonoBehs and call methods on them. CoreMonoBehs contain configs which define which loops are used with it and in which way. That's it.
-
-# How to use?
-
-To make your scripts work with the update manager, you'll need to inherit from CoreMonoBeh instead of MonoBehaviour.  
-
-```C#
-public class MyNiceBehaviour : CoreMonoBeh
-{
-
-}
-```
-
-This change binds you to a few requirements. most notably not using some of the marshalled calls. Update, Awake, Start, OnEnable, OnDisable and OnDestroy are affected. You'll need to use override methods that start with Core (CoreUpdate, CoreAwake, CoreOnDestroy, etc.).
-
-```C#
-public class MyNiceBehaviour : CoreMonoBeh
-{
-    public override void CoreAwake()
-    {
-        //This is your new Awake method.
-    }
-}
-```
 
 Update Manager consist of several loops, to which your CoreMonoBehs can subscribe. Internally, CoreMonoBeh contains a struct for each loop type, which defines options for them. That struct is called ```LoopUpdateSettings``` and by default it is initialized in a way that will not make your CoreMonoBeh subscribe to the Update Manager. To have your CoreMonoBeh subscribe to one or more update loops, you need to generate the settings.  
 
@@ -54,3 +29,34 @@ public class MyNiceBehaviour : CoreMonoBeh
 }
 ```
 We made ```MyNiceBehaviour``` receive custom update calls for its CoreUpdate method. Cool huh?
+
+#Quick-start guide with MonoBehaviours
+You can use Core Update Manager right out of the box by utilizing CoreMonoBeh instead of the traditional MonoBehaviour.
+
+```C#
+public class MyNiceBehaviour : CoreMonoBeh
+{
+
+}
+```
+
+This change binds you to a few requirements, most notably not using some of the marshalled calls. Awake, Start, OnEnable, OnDisable and OnDestroy are affected. You'll need to use override methods that start with Core (CoreAwake, CoreOnDestroy, etc.). Regular Update methods still work and you can use them for some specific stuff.
+
+```C#
+public class MyNiceBehaviour : CoreMonoBeh
+{
+    public override void CoreAwake()
+    {
+        //This is your new Awake method.
+    }
+}
+```
+
+Update Manager consist of several loops to which your CoreMonoBehs can subscribe. CoreMonoBeh contains structs that define how your behaviour interacts with the loops. This struct is called ```UpdateLoopSettings``` and defines if your behaviour can subscribe to a certain loop, if it needs updates from that same loop and its priority (behaviours with lower priority update earlier).
+
+Your settings must be generated in the CoreInitSetup() method.
+
+    public override void CoreInitSetup()
+    {
+        UpdateLoopSettings_CoreUpdate = UpdateLoopSettings_Create(this); //This method also accepts an integer for its priority.
+    }
