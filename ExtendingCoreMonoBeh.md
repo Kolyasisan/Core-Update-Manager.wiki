@@ -67,6 +67,7 @@ public class CoreGameplayUpdateLoop : BehaviourLoopInstance<ICoreGameplayUpdatab
     //Call this to iterate over all of the entries
     public override void UpdateLoop()
     {
+        //Perform various management routine on loops, like addition processing, sorting, etc.
         CoreUpdateManager.PerformManagingRoutineOnLoops();
 
         if (HasEntries)
