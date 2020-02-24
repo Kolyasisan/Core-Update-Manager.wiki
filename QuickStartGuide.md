@@ -66,4 +66,6 @@ public class MyNiceBehaviour : CoreMonoBeh
 }
 ```
 
-Do note that [ExecuteAlways] is also supported, but it has a few limitations. Particularly, behaviours cannot receive updates when they're disabled because of the difficulties and inconsistencies in Unity Engine's Awake, Start and OnEnable calls during assembly reloads.
+You can also access the structs in your methods and set the EligibleForUpdate value to your own, meaning that you can make the script execute when it's disabled (provided that it already registered with the update manager).
+
+[ExecuteAlways] is also supported, but it has a few limitations. Particularly, behaviours cannot receive updates when they're disabled because of the difficulties and inconsistencies in Unity Engine's Awake, Start and OnEnable calls during assembly reloads.
