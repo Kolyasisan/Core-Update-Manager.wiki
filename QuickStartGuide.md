@@ -65,3 +65,5 @@ public class MyNiceBehaviour : CoreMonoBeh
     }
 }
 ```
+
+Do note that [ExecuteAlways] is also supported, but it has a few limitations. Particularly, behaviours cannot receive updates when they're disabled because of the difficulties and inconsistencies in Unity Engine's Awake, Start and OnEnable calls during assembly reloads.
