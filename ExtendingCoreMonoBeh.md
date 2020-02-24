@@ -9,8 +9,10 @@ Likewise, there are also OnEnableRoutine() and OnDisableRoutine() that are desig
 # Example
 Here, for example, is a GameBeh script, which extends CoreMonoBeh and adds a new update method.
 ```C#
+//ICoreGameplayUpdatable is created externally.
 public abstract class GameBeh : CoreMonoBeh, ICoreGameplayUpdatable
 {
+    //The interface provides the settings struct and 
     public UpdateLoopSettings UpdateLoopSettings_CoreGameplayUpdate { get; set; }
 
     public virtual void CoreGameplayUpdate()
@@ -18,23 +20,14 @@ public abstract class GameBeh : CoreMonoBeh, ICoreGameplayUpdatable
 
     }
 
+    //Here we enqueue our behaviour to be added to the loop.
     protected override void RegisterRoutine()
     {
         base.RegisterRoutine();
-
-        CoreInitSetup();
-
-        //For editor lazy initialization.
-#if UNITY_EDITOR
-        CoreUpdateLoop.TryInitialize();
-        CoreLateUpdateLoop.TryInitialize();
-#endif
-
-        CoreUpdateLoop.Instance.EnqueueBehaviour(this);
-        CoreLateUpdateLoop.Instance.EnqueueBehaviour(this);
         CoreGameplayUpdateLoop.Instance.EnqueueBehaviour(this);
     }
 
+    //Here we instruct a custom made loop that this behaviour should be removed.
     protected override void UnregisterRoutine()
     {
         base.UnregisterRoutine();
@@ -48,25 +41,24 @@ public abstract class GameBeh : CoreMonoBeh, ICoreGameplayUpdatable
         CoreGameplayUpdateLoop.Instance.NeedsRemovals |= UpdateLoopSettings_CoreGameplayUpdate.IsValid;
     }
 
-    protected override void OnEnableManagementRoutine()
-    {
-        base.OnEnableManagementRoutine();
-
-        UpdateLoopSettings settings;
-
-        settings = UpdateLoopSettings_CoreGameplayUpdate;
-        settings.EligibleForUpdate = true;
-        UpdateLoopSettings_CoreGameplayUpdate = settings;
-    }
-
+    //Here we set our settings struct's EligibleForUpdate to false, meaning that it won't be updated.
     protected override void OnDisableManagementRoutine()
     {
         base.OnDisableManagementRoutine();
 
-        UpdateLoopSettings settings;
-
-        settings = UpdateLoopSettings_CoreGameplayUpdate;
+        var settings = UpdateLoopSettings_CoreGameplayUpdate;
         settings.EligibleForUpdate = false;
+        UpdateLoopSettings_CoreGameplayUpdate = settings;
+    }
+
+    //Here we set our settings struct's EligibleForUpdate to true, meaning that it can be updated
+    //(Provided that it is already registered).
+    protected override void OnEnableManagementRoutine()
+    {
+        base.OnEnableManagementRoutine();
+
+        var settings = UpdateLoopSettings_CoreGameplayUpdate;
+        settings.EligibleForUpdate = true;
         UpdateLoopSettings_CoreGameplayUpdate = settings;
     }
 }
